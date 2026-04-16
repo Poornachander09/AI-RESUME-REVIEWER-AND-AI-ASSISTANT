@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Reviewer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🚀 AI Resume Reviewer</h1>
+    <p class="subtitle">Analyze your resume, match jobs & improve your career</p>
+
+    <!-- Upload Card -->
+    <div class="card">
+        <form method="POST" enctype="multipart/form-data">
+            <label>Upload Resume</label>
+            <input type="file" name="resume" required>
+
+            <label>Job Description</label>
+            <textarea name="job_desc" placeholder="Paste job description..."></textarea>
+
+            <button type="submit">Analyze Resume</button>
+        </form>
+    </div>
+
+    <!-- Results -->
+    {% if skills %}
+    <div class="grid">
+
+        <div class="result-card">
+            <h3>📊 Score</h3>
+            <p class="score">{{ score }}%</p>
+        </div>
+
+        <div class="result-card">
+            <h3>🎯 Match</h3>
+            <p>{{ match_score }}%</p>
+        </div>
+
+        <div class="result-card">
+            <h3>💡 Skills</h3>
+            <ul>
+                {% for skill in skills %}
+                <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="result-card">
+            <h3>📌 Suggestions</h3>
+            <ul>
+                {% for s in suggestions %}
+                <li>{{ s }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="result-card">
+            <h3>🚀 Roles</h3>
+            <ul>
+                {% for role in roles %}
+                <li>{{ role }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="result-card">
+            <h3>🔥 Skills to Learn</h3>
+            <ul>
+                {% for r in recommended %}
+                <li>{{ r }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+    </div>
+    {% endif %}
+
+    <hr>
+
+    <!-- Chat -->
+    <div class="card chat-box">
+        <h2>💬 Career Assistant</h2>
+        <form method="POST">
+            <input type="text" name="chat_msg" placeholder="Ask about jobs, skills...">
+            <button type="submit">Ask</button>
+        </form>
+
+        {% if response %}
+        <p><b>Bot:</b> {{ response }}</p>
+        {% endif %}
+    </div>
+
+</div>
+
+</body>
+</html>
